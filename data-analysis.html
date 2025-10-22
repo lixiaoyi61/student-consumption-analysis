@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据分析 - 学生消费行为分析</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: #2d3436;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2d3748;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #718096;
+            margin-top: 8px;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .bar-chart {
+            margin: 20px 0;
+        }
+        
+        .bar-item {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .bar-label {
+            width: 100px;
+            font-size: 0.9em;
+            color: #4a5568;
+        }
+        
+        .bar-container {
+            flex: 1;
+            background: #edf2f7;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 30px;
+        }
+        
+        .bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .pie-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .pie-item {
+            text-align: center;
+            margin: 10px;
+        }
+        
+        .pie-slice {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+        
+        .line-chart {
+            margin: 20px 0;
+        }
+        
+        .line-container {
+            height: 250px;
+            position: relative;
+            border-left: 2px solid #e2e8f0;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 20px 0;
+            margin: 20px 0;
+        }
+        
+        .line-points {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .point {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+            border: 3px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        .point-value {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9em;
+            color: #4a5568;
+            font-weight: bold;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .point-label {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9em;
+            color: #718096;
+            font-weight: bold;
+        }
+        
+        .back-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #00b894;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: #00a085;
+            transform: translateY(-3px);
+        }
+
+        .grid-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .grid-line {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(0,0,0,0.1);
+            left: 0;
+        }
+        
+        .grid-label {
+            position: absolute;
+            left: -40px;
+            transform: translateY(-50%);
+            font-size: 0.8em;
+            color: #718096;
+            font-weight: bold;
+        }
+        
+        .month-labels {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .month-label {
+            font-size: 0.9em;
+            color: #718096;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>学生消费行为大数据分析平台</h1>
+            <p>基于 Hadoop + Hive 的大数据分析与可视化展示</p>
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">3,000</span>
+                <div class="stat-label">总消费记录</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">¥60,215</span>
+                <div class="stat-label">总消费金额</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">200</span>
+                <div class="stat-label">分析学生数</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">10</span>
+                <div class="stat-label">消费地点</div>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <h3>消费类型分析</h3>
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">餐饮</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 91%">¥30,644 (51%)</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">购物</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 18%">¥11,061 (18%)</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">缴费</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 15%">¥8,956 (15%)</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">娱乐</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 11%">¥6,580 (11%)</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">其他</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 5%">¥2,975 (5%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>消费地点分布</h3>
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">水电缴费处</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 100%">¥6,826</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">校外网购</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 94%">¥6,421</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">京东超市</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 93%">¥6,377</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">第三食堂</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 92%">¥6,316</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">图书馆打印</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 89%">¥6,066</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>消费金额分布</h3>
+                <div class="pie-container">
+                    <div class="pie-item">
+                        <div class="pie-slice" style="background: #FF6B6B;">51%</div>
+                        <div class="pie-label">餐饮</div>
+                    </div>
+                    <div class="pie-item">
+                        <div class="pie-slice" style="background: #4ECDC4;">18%</div>
+                        <div class="pie-label">购物</div>
+                    </div>
+                    <div class="pie-item">
+                        <div class="pie-slice" style="background: #45B7D1;">15%</div>
+                        <div class="pie-label">缴费</div>
+                    </div>
+                    <div class="pie-item">
+                        <div class="pie-slice" style="background: #96CEB4;">11%</div>
+                        <div class="pie-label">娱乐</div>
+                    </div>
+                    <div class="pie-item">
+                        <div class="pie-slice" style="background: #FFEAA7;">5%</div>
+                        <div class="pie-label">其他</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>月度消费趋势</h3>
+                <div class="line-chart">
+                    <div class="line-container">
+                        <div class="grid-lines">
+                            <div class="grid-line" style="top: 0%;"><div class="grid-label">¥16,000</div></div>
+                            <div class="grid-line" style="top: 25%;"><div class="grid-label">¥12,000</div></div>
+                            <div class="grid-line" style="top: 50%;"><div class="grid-label">¥8,000</div></div>
+                            <div class="grid-line" style="top: 75%;"><div class="grid-label">¥4,000</div></div>
+                            <div class="grid-line" style="top: 100%;"><div class="grid-label">¥0</div></div>
+                        </div>
+                        <div class="line-points">
+                            <!-- 1月: ¥15,310 -->
+                            <div class="point" style="left: 10%; bottom: 95.7%;"></div>
+                            <div class="point-value" style="left: 10%;">¥15,310</div>
+                            
+                            <!-- 2月: ¥14,984 -->
+                            <div class="point" style="left: 30%; bottom: 93.6%;"></div>
+                            <div class="point-value" style="left: 30%;">¥14,984</div>
+                            
+                            <!-- 3月: ¥15,476 -->
+                            <div class="point" style="left: 50%; bottom: 96.7%;"></div>
+                            <div class="point-value" style="left: 50%;">¥15,476</div>
+                            
+                            <!-- 4月: ¥14,092 -->
+                            <div class="point" style="left: 70%; bottom: 88.1%;"></div>
+                            <div class="point-value" style="left: 70%;">¥14,092</div>
+                            
+                            <!-- 5月: ¥354 -->
+                            <div class="point" style="left: 90%; bottom: 2.2%;"></div>
+                            <div class="point-value" style="left: 90%;">¥354</div>
+                        </div>
+                        <div class="month-labels">
+                            <div class="month-label">1月</div>
+                            <div class="month-label">2月</div>
+                            <div class="month-label">3月</div>
+                            <div class="month-label">4月</div>
+                            <div class="month-label">5月</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

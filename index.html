@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生消费行为大数据分析平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 50%, #6c5ce7 100%);
+            color: #2d3436;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .title {
+            font-size: 3.2em;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #0984e3, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px auto;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(116, 185, 255, 0.3);
+        }
+        
+        .info-line {
+            font-size: 1.4em;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .info-line i {
+            font-size: 1.2em;
+            width: 30px;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .action-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 280px;
+            height: 160px;
+            padding: 25px;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #00b894, #00a085);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            box-shadow: 0 15px 30px rgba(0, 184, 148, 0.3);
+        }
+        
+        .action-button.report {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            box-shadow: 0 15px 30px rgba(253, 121, 168, 0.3);
+        }
+        
+        .action-button i {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            color: #0984e3;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">学生消费行为大数据分析平台</h1>
+            
+            <div class="info-card">
+                <div class="info-line">
+                    <i class="fas fa-user"></i>
+                    <span>姓名：李小艺</span>
+                </div>
+                <div class="info-line">
+                    <i class="fas fa-id-card"></i>
+                    <span>学号：23281212</span>
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <a href="data-analysis.html" class="action-button">
+                    <i class="fas fa-chart-bar"></i>
+                    数据分析
+                </a>
+                <a href="report-analysis.html" class="action-button report">
+                    <i class="fas fa-file-alt"></i>
+                    实验报告
+                </a>
+            </div>
+            
+            <div class="tech-tags">
+                <span class="tech-tag">Hadoop</span>
+                <span class="tech-tag">Hive</span>
+                <span class="tech-tag">大数据分析</span>
+                <span class="tech-tag">数据可视化</span>
+                <span class="tech-tag">HDFS</span>
+                <span class="tech-tag">MapReduce</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
